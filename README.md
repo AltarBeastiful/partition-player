@@ -20,11 +20,23 @@ Decisions are recorded in `docs/adr/`. The engine benchmark that picked homr is 
 
 ## Run locally
 
+The benchmark scripts have their own environment, from the repo root (Python 3.11):
+
+```
+uv venv --python 3.11 .venv-oemer && uv pip install --python .venv-oemer/bin/python -r bench/requirements.lock
+```
+
+Some of them also need the DejaVu or Liberation fonts, and `timidity`, `ffmpeg` and the FluidR3_GM soundfont for audio.
+
+Test fixtures, scores and scanned pages are not in this repo. The maintainer keeps them in a private one,
+`partition-player-private`: clone it next to this one and run `./sync.sh restore` there. Without it the tests
+that need those files are skipped.
+
 Backend (Python 3.11 or 3.12, [uv](https://docs.astral.sh/uv/)):
 
 ```
 cd backend
-uv venv && uv pip install -e ".[dev]"
+uv venv --python 3.12 && uv pip install -e ".[dev]" -c requirements.lock
 .venv/bin/python -m homr.main --init        # downloads the OMR models once (about 180 MB)
 .venv/bin/partition-player serve            # http://localhost:8000
 .venv/bin/python -m pytest

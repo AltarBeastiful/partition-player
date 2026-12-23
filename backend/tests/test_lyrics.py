@@ -11,6 +11,7 @@ from partition_player.pipeline.lyrics.align import Onset, Placement, align_row, 
 from partition_player.pipeline.lyrics.grammar import Row, Syllable, link_systems, rows, syllables
 
 DATA = Path(__file__).parent / "data"
+needs_fixtures = pytest.mark.skipif(not (DATA / "anton_geometry.json").exists(), reason="needs the private fixtures in tests/data")
 
 
 def word(text, x0, x1, y=3.4, conf=0.99, extend=False, h=1.3):
@@ -88,6 +89,7 @@ GT = ("Lors que nous é tions en core en fants sur le che min de bru yère, tout
       "la mi ra belle. Sous le nez des tour te relles. An ton, Y van, Bo ris et moi. Re bec ca, Pau la, Jo han na et moi.").split()
 
 
+@needs_fixtures
 def test_anton_lyrics_placed_on_every_note():
     geometry = json.loads((DATA / "anton_geometry.json").read_text())
     tree = ET.parse(DATA / "anton_score.musicxml")
@@ -105,6 +107,7 @@ def test_anton_lyrics_placed_on_every_note():
     assert inj.inject(part, result.placed) == 55
 
 
+@needs_fixtures
 @pytest.mark.slow
 def test_anton_bands_read_every_syllable():
     import cv2

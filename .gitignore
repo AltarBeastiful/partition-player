@@ -6,3 +6,7 @@ dist/
 data/
 *.out/
 data-server.log
+
+# local only, kept in the private repo (docs/agents/local-files.md)
+.scratch/
+.maestro/playbooks/*/Working/

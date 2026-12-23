@@ -12,6 +12,7 @@ from partition_player.pipeline.chords.grammar import constrained_decode, parse_c
 from partition_player.pipeline.chords.place import Placed, inject, place
 
 DATA = Path(__file__).parent / "data"
+needs_fixtures = pytest.mark.skipif(not (DATA / "anton_geometry.json").exists(), reason="needs the private fixtures in tests/data")
 
 
 @pytest.mark.parametrize("text,root,alter,kind,bass", [
@@ -63,6 +64,7 @@ def test_constrained_decode_returns_nothing_for_blank():
     assert text == "" or conf < 0.05
 
 
+@needs_fixtures
 @pytest.mark.slow
 def test_read_bands_from_photo():
     """The four bands above the staves of the benchmark photo: 10 chord names, nothing else accepted."""
