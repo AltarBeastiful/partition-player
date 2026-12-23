@@ -6,6 +6,7 @@ Most of this folder's size is not in git. Check this list before cleaning up.
 
 - `.scratch/`: specs and tickets. Excluded by this clone's `.git/info/exclude`, so no other copy exists.
 - `data/`, `backend/data/`: the user's own scores.
+- `backend/tests/data/`: test fixtures. Ignored by the `data/` line of `.gitignore`, so not in git.
 - `bench/out/songs/voice_piano/scans/`: the PDFs are downloaded by hand from IMSLP (see `bench/songs/pin_scan.py`).
 - `bench/out/model/rec*.json`: recorded model answers. Recording them again costs money.
 - `.maestro/playbooks/*/Working/`: untracked baselines and logs. Ask the user before deleting.
