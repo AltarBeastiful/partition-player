@@ -29,7 +29,7 @@ uv venv --python 3.11 .venv-oemer && uv pip install --python .venv-oemer/bin/pyt
 Some of them also need the DejaVu or Liberation fonts, and `timidity`, `ffmpeg` and the FluidR3_GM soundfont for audio.
 
 Test fixtures, scores and scanned pages are not in this repo. The maintainer keeps them in a private one,
-`partition-player-private`: clone it next to this one and run `./sync.sh restore` there. Without it the tests
+`partition-player-private`: clone it next to this one and run `./sync.py` there. Without it the tests
 that need those files are skipped.
 
 Backend (Python 3.11 or 3.12, [uv](https://docs.astral.sh/uv/)):

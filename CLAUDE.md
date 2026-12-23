@@ -14,4 +14,5 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/doma
 
 ### Local files
 
-Before deleting anything untracked or ignored, read `docs/agents/local-files.md`.
+Before deleting anything untracked or ignored, read `docs/agents/local-files.md`. Run `../partition-player-private/sync.py`
+before starting work and after finishing it, as that file explains.

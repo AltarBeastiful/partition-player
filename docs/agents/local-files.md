@@ -2,8 +2,7 @@
 
 Most of this folder's size is not in git. Check this list before cleaning up.
 
-The private repo `AltarBeastiful/partition-player-private`, cloned next to this one, backs up the "cannot be rebuilt"
-list and Claude Code's project memory. Run `./sync.sh backup` there after changing any of them.
+The "cannot be rebuilt" files are shared between computers through a private repo, see [Sync](#sync).
 
 ## Keep: cannot be rebuilt
 
@@ -27,3 +26,22 @@ list and Claude Code's project memory. Run `./sync.sh backup` there after changi
 - `bench/out/**/homr_input.png` that is byte-identical (`cmp`) to `../preprocessed.png`.
 - `.venv-homr/` (the first engine comparison, see `bench/RESULTS.md`).
 - Git worktrees that are clean and whose branch is merged into `main` (`git worktree remove`, then `prune`).
+
+## Sync
+
+`AltarBeastiful/partition-player-private`, cloned next to this repo, holds the "cannot be rebuilt" list and Claude
+Code's project memory. This repo is public, so none of those files are committed here.
+
+Run `../partition-player-private/sync.py`:
+
+- on a new computer, after the setup in `README.md`;
+- before starting work, to get what another computer changed;
+- after a piece of work, alongside the commit and push.
+
+It copies whichever side changed since the last sync, then commits and pushes the private repo.
+
+- **Conflict** (a file changed on both sides): it is named and left alone. Compare the two copies and ask the user
+  before using `--mine` (this computer wins) or `--theirs` (the repo wins), which apply to every conflict.
+- **Deletions** do not travel: a deleted file comes back on the next sync. To remove one, delete it on each computer
+  and from the private repo.
+- **A new file or folder that cannot be rebuilt** goes in the list above and in `PATHS` in `sync.py`.
